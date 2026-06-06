@@ -1,0 +1,46 @@
+{
+  "name": "SavingsAction",
+  "type": "object",
+  "properties": {
+    "notification_id": {
+      "type": "string",
+      "description": "ID of the source notification from the API"
+    },
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "type": {
+      "type": "string",
+      "description": "Notification type from API"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "banked",
+        "dismissed"
+      ],
+      "default": "pending"
+    },
+    "customer_email": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "notification_id",
+    "title",
+    "status",
+    "customer_email"
+  ]
+}

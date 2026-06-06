@@ -1,0 +1,22 @@
+{
+  "name": "wattnow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WattNow hackathon monorepo: Base44 frontend, Railway Node API, and Postgres persistence.",
+  "workspaces": [
+    "apps/backend",
+    "apps/frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace @wattnow/backend",
+    "dev:frontend": "npm run dev --workspace @wattnow/frontend",
+    "build:frontend": "npm run build --workspace @wattnow/frontend",
+    "lint:frontend": "npm run lint --workspace @wattnow/frontend",
+    "typecheck:frontend": "npm run typecheck --workspace @wattnow/frontend",
+    "test:backend": "npm run test --workspace @wattnow/backend",
+    "db:migrate": "npm run db:migrate --workspace @wattnow/backend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "BillProfile",
+  "type": "object",
+  "properties": {
+    "bill_id": {
+      "type": "string",
+      "description": "ID returned by the API"
+    },
+    "customer_email": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string",
+      "description": "Energy retailer name"
+    },
+    "usage_kwh": {
+      "type": "number",
+      "description": "Total usage in kWh for the bill period"
+    },
+    "daily_average_kwh": {
+      "type": "number",
+      "description": "Average daily usage in kWh"
+    },
+    "total_cents": {
+      "type": "number",
+      "description": "Total bill amount in cents"
+    },
+    "bill_period_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "bill_period_end": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "customer_email"
+  ]
+}

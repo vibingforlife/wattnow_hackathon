@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 47% 11%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 47% 11%;
+    --popover: 220 47% 11%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 145 85% 59%;
+    --primary-foreground: 155 90% 9%;
+    --secondary: 220 30% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 220 30% 18%;
+    --muted-foreground: 220 15% 60%;
+    --accent: 145 85% 59%;
+    --accent-foreground: 155 90% 9%;
+    --destructive: 5 90% 67%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 25% 22%;
+    --input: 220 25% 22%;
+    --ring: 145 85% 59%;
+    --radius: 1rem;
+
+    /* WattNow brand tokens */
+    --wn-navy: #0B1B2B;
+    --wn-green: #3DF07A;
+    --wn-green-deep: #14C75E;
+    --wn-yellow: #FFE14D;
+    --wn-coral: #FF6B5B;
+    --wn-blue: #46E0FF;
+    --wn-card: #FFFFFF;
+    --wn-card-dark: #132236;
+    --wn-ink: #06251A;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    background: var(--wn-navy);
+    color: white;
+    font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    @apply antialiased;
+    overscroll-behavior: none;
+  }
+}
+
+/* JetBrains Mono for all numbers */
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Watt idle bob animation */
+@keyframes watt-bob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(-2deg); }
+  75% { transform: translateY(-2px) rotate(2deg); }
+}
+
+/* Watt buzz (cheap) */
+@keyframes watt-buzz {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  20% { transform: translateY(-6px) rotate(-3deg) scale(1.05); }
+  40% { transform: translateY(-4px) rotate(3deg) scale(1.03); }
+  60% { transform: translateY(-7px) rotate(-2deg) scale(1.06); }
+  80% { transform: translateY(-3px) rotate(2deg) scale(1.02); }
+}
+
+/* Scan animation for bill upload */
+@keyframes scan-line {
+  0% { top: 8px; opacity: 1; }
+  90% { top: calc(100% - 8px); opacity: 1; }
+  100% { top: calc(100% - 8px); opacity: 0; }
+}
+
+/* Glow pulse */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(61,240,122,0.3); }
+  50% { box-shadow: 0 0 40px rgba(61,240,122,0.6), 0 0 60px rgba(61,240,122,0.2); }
+}
+
+@keyframes glow-pulse-coral {
+  0%, 100% { box-shadow: 0 0 20px rgba(255,107,91,0.3); }
+  50% { box-shadow: 0 0 40px rgba(255,107,91,0.6), 0 0 60px rgba(255,107,91,0.2); }
+}
+
+@keyframes glow-pulse-yellow {
+  0%, 100% { box-shadow: 0 0 20px rgba(255,225,77,0.3); }
+  50% { box-shadow: 0 0 40px rgba(255,225,77,0.5), 0 0 60px rgba(255,225,77,0.15); }
+}
+
+/* Fade up entrance */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-bob { animation: watt-bob 3s ease-in-out infinite; }
+.animate-buzz { animation: watt-buzz 1.2s ease-in-out infinite; }
+.animate-fade-up { animation: fade-up 0.4s ease-out forwards; }
+.animate-glow-green { animation: glow-pulse 2s ease-in-out infinite; }
+.animate-glow-coral { animation: glow-pulse-coral 2s ease-in-out infinite; }
+.animate-glow-yellow { animation: glow-pulse-yellow 2s ease-in-out infinite; }
+
+/* Stagger delays */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

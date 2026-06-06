@@ -1,0 +1,23 @@
+{
+  "name": "UserProfile",
+  "type": "object",
+  "properties": {
+    "customer_email": {
+      "type": "string",
+      "description": "Email used as customer key with the Railway API"
+    },
+    "api_base_url": {
+      "type": "string",
+      "description": "Railway API base URL",
+      "default": "https://watt-the-hack-demo-production.up.railway.app"
+    },
+    "lite_mode": {
+      "type": "boolean",
+      "description": "Simplified high-contrast UI mode",
+      "default": false
+    }
+  },
+  "required": [
+    "customer_email"
+  ]
+}
